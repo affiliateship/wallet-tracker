@@ -29,10 +29,17 @@ Swagger UI
 ```
 http://localhost:8089/backend/swagger-ui/index.html
 ```
-
 Kafka UI
 ```
 http://localhost:8080/ui/clusters/kafka/all-topics
+```
+
+Wallet Address to use in request
+```
+3E8ociqZa9mZUSwGdSmAEMAoAxBK3FNDcd
+```
+```
+bc1q0sg9rdst255gtldsmcf8rk0764avqy2h2ksqs5
 ```
 
 ## Documentation
