@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: user
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    url: jdbc:postgresql://localhost:5432/postgres
+    schemas: public
+    user: user
+    password: password
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+  retry:
+    max-attempts: 3
+fixedRate:
+  in:
+    milliseconds: 10000
+
+blockchain:
+  uri: 'https://blockchain.info/rawaddr/'
+
+springdoc:
+  show-actuator: true
+  swagger-ui:
+    enabled: true
+
+server:
+  servlet:
+    context-path: /backend
+  address: localhost
+  port: 8089
+
+kafka:
+  bootstrap-servers: localhost:9092
+
+  topic: wallet.tracking.sync-transactions
+
+  producer:
+    key-serializer: org.apache.kafka.common.serialization.StringSerializer
+    value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+  consumer:
+    group-id: wallet-sync-group
+    auto-offset-reset: earliest
+    key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+    properties:
+      spring.json.trusted.packages: "*"
