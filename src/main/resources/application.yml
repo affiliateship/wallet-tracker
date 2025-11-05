@@ -36,11 +36,11 @@ springdoc:
 server:
   servlet:
     context-path: /backend
-  address: localhost
+  address: 0.0.0.0 #localhost
   port: 8089
 
 kafka:
-  bootstrap-servers: localhost:9092
+  bootstrap-servers: kafka:29092 #localhost:9092
 
   topic: wallet.tracking.sync-transactions
 
