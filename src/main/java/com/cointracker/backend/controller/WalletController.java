@@ -18,7 +18,8 @@ public class WalletController {
 
   @Autowired WalletService walletService;
 
-  @Operation(summary = "Get all wallet addresses")  @GetMapping()
+  @Operation(summary = "Get all wallet addresses")
+  @GetMapping()
   public ResponseEntity<List<WalletResponse>> getAddresses(
       @RequestParam(defaultValue = "50", required = false) Integer limit,
       @RequestParam(defaultValue = "0", required = false) Integer offset) {

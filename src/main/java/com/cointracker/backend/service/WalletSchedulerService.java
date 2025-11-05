@@ -19,7 +19,7 @@ public class WalletSchedulerService {
 
   @Autowired private WalletProducer walletProducer;
 
-  //@Scheduled(fixedDelay = 60000, initialDelay = 10000)
+  @Scheduled(fixedDelay = 60000, initialDelay = 10000)
   public void sync() {
     log.info("Syncing wallets at time: " + LocalDateTime.now());
     List<Wallet> walletList = walletRepository.findAllBySyncStatus("READY");
