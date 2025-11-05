@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -18,7 +19,7 @@ public class WalletSchedulerService {
 
   @Autowired private WalletProducer walletProducer;
 
-  // @Scheduled(fixedDelay = 60000, initialDelay = 10000)
+  //@Scheduled(fixedDelay = 60000, initialDelay = 10000)
   public void sync() {
     log.info("Syncing wallets at time: " + LocalDateTime.now());
     List<Wallet> walletList = walletRepository.findAllBySyncStatus("READY");

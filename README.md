@@ -29,10 +29,14 @@ Run services. You need docker to run project.
 ```
 
 Swagger UI
-```bash
+```
 http://localhost:8089/backend/swagger-ui/index.html
 ```
 
+Kafka UI
+```
+http://localhost:8080/ui/clusters/kafka/all-topics
+```
 
 ## Documentation
 
@@ -48,10 +52,11 @@ What I focused on:
 - A database to persist addresses and transactions
 - A background job to synchronize transactions
 - Integrate kafka to scale out the synchronization process
+- Some simple controller test
 
-Stuff I could have added:
-- more validation for requests
-- Unit tests/ integration tests
+Stuff I could have added with more time:
+- More validation for requests
+- More unit tests / integration tests
 - A cool user interface
 - More error handling and logging
 

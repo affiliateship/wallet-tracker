@@ -89,7 +89,7 @@ public class WalletServiceImpl implements WalletService {
   }
 
   public void syncTransactions(String address) {
-    String url = uri + address;
+    String url = uri + address + "?limit=10";
     Balance balance = getBalance(url);
     Wallet wallet = walletRepository.findByAddress(address);
     wallet.setBalance(balance.getFinalBalance());
