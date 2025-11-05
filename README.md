@@ -5,9 +5,6 @@
 - Synchronize bitcoin wallet transactions for the addresses
 - Retrieve the current balances and transactions for each bitcoin address
 
-
-
-
 ## Run Locally
 
 Clone the project
@@ -45,7 +42,17 @@ Requirements:
 - Synchronize bitcoin wallet transactions for the addresses
 - Retrieve the current balances and transactions for each bitcoin address
 
-The focus of the project is to primarily show off my design of the backend. I wanted to create a service to persist wallet addresses and provide APIs that can used by clients.
+The focus of the project is to primarily show off my design of the backend. 
+I wanted to create a service to persist wallet addresses and transaction and provide APIs that can used by clients.
+The GET API will return information about the wallet's balance and recent transactions. I didn't want to focus the design
+on loading all the transactions. I had to deal with rate limiting issue, so I focused on syncing new transactions.
+The scheduler will run every minute to publish wallets that are ready to be synchronized.
+The wallet has a syncStatus that will have a value of READY or SYNCING. READY means it can be
+picked for processing. SYNCING means it is being processed and should not be picked up by the scheduler.
+I integrated kafka to handle the load of the traffic as the number of wallets increases. The address will be published
+and consumed in the background. The consumer will get the recent transactions for the wallet and store it in the database.
+The hash is checked to prevent duplicate blocks. The transaction table is simple because I
+didn't want to focus on the data but more primarily retrieving transaction. In a real world scenario, the table should be extensive.
 
 What I focused on:
 - APIs to add, get, and delete wallet addresses
